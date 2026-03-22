@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post a Job - Job Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">Job<span>Portal</span></a>
+      <ul class="nav-links">
+        <li><a href="jobs.html">Browse Jobs</a></li>
+        <li><a href="search.html">Search Jobs</a></li>
+        <li id="nav-login"><a href="login.html">Login</a></li>
+        <li id="nav-register"><a href="register.html" class="btn btn-primary">Sign Up</a></li>
+        <li id="nav-post-job" class="hidden"><a href="add-job.html" class="active">Post a Job</a></li>
+        <li id="nav-logout" class="hidden"><a href="#" id="logout-btn">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Add Job Main -->
+  <main class="container" style="padding: 40px 20px;">
+    <div class="auth-card" style="max-width: 600px; margin: 0 auto;">
+      <div class="auth-header">
+        <h2>Post a New Job</h2>
+        <p>Fill out the form below to create a job listing</p>
+      </div>
+
+      <div id="error-message" class="error-msg hidden"></div>
+      <div id="success-message" class="hidden" style="background-color: #d1fae5; color: #059669; padding: 12px; border-radius: 6px; margin-bottom: 20px; text-align: center; border: 1px solid #a7f3d0;"></div>
+
+      <form id="add-job-form">
+        <div class="form-group">
+          <label for="title">Job Title *</label>
+          <input type="text" id="title" required placeholder="e.g. Senior Frontend Developer">
+        </div>
+        
+        <div class="form-group">
+          <label for="company">Company Name *</label>
+          <input type="text" id="company" required placeholder="e.g. Google">
+        </div>
+
+        <div style="display: flex; gap: 16px;">
+          <div class="form-group" style="flex: 1;">
+            <label for="location">Location *</label>
+            <input type="text" id="location" required placeholder="e.g. New York, NY">
+          </div>
+          
+          <div class="form-group" style="flex: 1;">
+            <label for="salary">Salary Range</label>
+            <input type="text" id="salary" placeholder="e.g. $100k - $120k">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="job-type">Job Type *</label>
+          <select id="job-type" required style="width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 1rem; font-family: inherit;">
+            <option value="Full-time">Full-time</option>
+            <option value="Part-time">Part-time</option>
+            <option value="Remote">Remote</option>
+            <option value="Contract">Contract</option>
+            <option value="Internship">Internship</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Job Description *</label>
+          <textarea id="description" required rows="6" placeholder="Describe the role, responsibilities, and requirements..." style="width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 1rem; font-family: inherit; resize: vertical;"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-block btn-primary" id="submit-btn" style="margin-top: 10px;">Post Job Listing</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="js/jobs.js"></script> <!-- For auth state handling -->
+  <script src="js/add-job.js"></script>
+</body>
+</html>

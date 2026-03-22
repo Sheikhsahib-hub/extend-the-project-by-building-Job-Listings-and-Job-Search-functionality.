@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Jobs - Job Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/jobs.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">Job<span>Portal</span></a>
+      <ul class="nav-links">
+        <li><a href="jobs.html">Browse Jobs</a></li>
+        <li><a href="search.html" class="active">Search Jobs</a></li>
+        
+        <li id="nav-login"><a href="login.html">Login</a></li>
+        <li id="nav-register"><a href="register.html" class="btn btn-primary">Sign Up</a></li>
+        <li id="nav-post-job" class="hidden"><a href="add-job.html">Post a Job</a></li>
+        <li id="nav-logout" class="hidden"><a href="#" id="logout-btn">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Search Main -->
+  <main class="container">
+    <div class="page-header">
+      <h1>Search Job Openings</h1>
+      <p>Filter by keyword, location, or job type</p>
+    </div>
+
+    <!-- Search Form -->
+    <section class="search-section">
+      <form id="search-form" class="search-form">
+        <div class="search-group">
+          <input type="text" id="keyword" placeholder="Job title or keyword" class="search-input">
+        </div>
+        <div class="search-group">
+          <input type="text" id="location" placeholder="City, State, or Remote" class="search-input">
+        </div>
+        <div class="search-group">
+          <select id="job-type" class="search-input">
+            <option value="">All Job Types</option>
+            <option value="Full-time">Full-time</option>
+            <option value="Part-time">Part-time</option>
+            <option value="Remote">Remote</option>
+            <option value="Contract">Contract</option>
+            <option value="Internship">Internship</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary search-btn">Search</button>
+      </form>
+    </section>
+
+    <!-- Results Info -->
+    <div id="results-info" class="results-info hidden"></div>
+
+    <!-- Container for dynamic job results -->
+    <div id="jobs-container" class="jobs-grid mt-40">
+      <!-- Jobs will be injected here -->
+    </div>
+  </main>
+
+  <script src="js/jobs.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>

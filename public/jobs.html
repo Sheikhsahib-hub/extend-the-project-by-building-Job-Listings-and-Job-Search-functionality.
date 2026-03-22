@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Jobs - Job Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/jobs.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">Job<span>Portal</span></a>
+      <ul class="nav-links">
+        <li><a href="jobs.html" class="active">Browse Jobs</a></li>
+        <li><a href="search.html">Search Jobs</a></li>
+        <!-- Auth state will be toggled via JS -->
+        <li id="nav-login"><a href="login.html">Login</a></li>
+        <li id="nav-register"><a href="register.html" class="btn btn-primary">Sign Up</a></li>
+        <li id="nav-post-job" class="hidden"><a href="add-job.html">Post a Job</a></li>
+        <li id="nav-logout" class="hidden"><a href="#" id="logout-btn">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Jobs Main -->
+  <main class="container">
+    <div class="page-header">
+      <h1>Latest Job Openings</h1>
+      <p>Find your next career opportunity today</p>
+    </div>
+
+    <!-- Container for dynamic job cards -->
+    <div id="jobs-container" class="jobs-grid">
+      <!-- Loading state -->
+      <div class="loading-state">
+        <div class="large-spinner"></div>
+        <p>Loading jobs...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2024 Job Portal. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/jobs.js"></script>
+</body>
+</html>
